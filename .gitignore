@@ -28,3 +28,4 @@ bin/
 .idea
 ### Mac OS ###
 .DS_Store
+findRegulationSHODate.iml
