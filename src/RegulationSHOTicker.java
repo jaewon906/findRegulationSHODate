@@ -11,8 +11,8 @@ import java.util.stream.Collectors;
 public class RegulationSHOTicker {
     public void findSHOTickers() {
         // 1. 분석 기간 (데이터가 확실히 존재하는 구간으로 설정)
-        LocalDate startDate = LocalDate.of(2026, 4, 1);
-        LocalDate endDate = LocalDate.of(2026, 4, 28);
+        LocalDate startDate = LocalDate.of(2026, 4, 20);
+        LocalDate endDate = LocalDate.of(2026, 5, 5);
 
         // 심볼별 연속 등재 일수를 저장할 저장소
         Map<String, Integer> continuousDaysMap = new HashMap<>();
@@ -60,7 +60,7 @@ public class RegulationSHOTicker {
                             .map(parts -> parts[0].trim())
                             .filter(symbol -> !symbol.isEmpty() && symbol.length() <= 6)
                             .collect(Collectors.toSet());
-
+                    if(currentDaySymbols.size() == 0) continue;
                     // [형님의 조건] 연속으로 등재되어 있지 않으면 0으로 초기화
                     // 오늘 리스트에 없는 기존 심볼들은 맵에서 가차없이 삭제
                     continuousDaysMap.keySet().removeIf(existingSymbol -> !currentDaySymbols.contains(existingSymbol));
